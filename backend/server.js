@@ -11,6 +11,8 @@ app.use(cors());
 app.use(express.json());
 
 app.use(express.static(path.join(__dirname, '../dist')));
+// dist 构建产物以 /fruit-auction 为静态资源基础路径，需按该前缀提供资源文件
+app.use('/fruit-auction', express.static(path.join(__dirname, '../dist')));
 app.get(/^\/(?!api).*/, (req, res) => {
   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
