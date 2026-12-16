@@ -1,0 +1,499 @@
+{
+  "users": [
+    {
+      "_id": "1",
+      "username": "admin",
+      "email": "admin@pujiang.com",
+      "role": "admin",
+      "companyName": "平台管理中心",
+      "passwordHash": "scrypt$da8f378d2e51cf942b01f5361be7959b$63bc330451cc3e7d3fdc321222178445c028f04c06b80cdcdb91a9bf4fd9bf07dec8023a82fa94c4373784c0fdcc9dd44d2bb615c1345693f8cf4e7049dd97a6"
+    },
+    {
+      "_id": "2",
+      "username": "seller",
+      "email": "seller@pujiang.com",
+      "role": "seller",
+      "companyName": "蒲江果品合作社",
+      "passwordHash": "scrypt$8ad16f0494c541eec32aa0b0678c0d69$c66cd02dd886e2d67ecbe17aabc2f3e192b8ac2cfa4335dc0bbe83ffc25d5281666239d35748041d3a4ab593be26932e3739e8dbf218f07160a7306a5bd4f1a4"
+    },
+    {
+      "_id": "3",
+      "username": "buyer",
+      "email": "buyer@example.com",
+      "role": "buyer",
+      "companyName": "",
+      "passwordHash": "scrypt$f63a9079ff2bded9d1ded90c0f4500e1$c86ed1b460738b629738af4c8432dc5070f800a6bde4e6179b79a9e2fdfedeceb85f465e1b0abe71b30631066b2842ac8b2e97640285cd3d8ced59d7be4015a5"
+    }
+  ],
+  "announcements": [
+    {
+      "_id": "1",
+      "title": "平台正式上线公告",
+      "type": "success",
+      "content": "成都万果数字交易平台正式上线，欢迎各位果农和采购商入驻！平台由政府指导、市场运作，致力于打造安全、规范、高效的农产品数字化交易市场。",
+      "level": "important",
+      "createdAt": "2026-12-16T08:58:51.758Z",
+      "pinned": true
+    },
+    {
+      "_id": "2",
+      "title": "严选商品审核规则说明",
+      "type": "info",
+      "content": "严选商品需经过平台审核后方可上架销售，请各位商家严格按照品质标准提交申请。审核结果将在1-2个工作日内通知。",
+      "level": "normal",
+      "createdAt": "2026-12-15T08:58:51.761Z",
+      "pinned": false
+    },
+    {
+      "_id": "3",
+      "title": "关于规范交易行为的通告",
+      "type": "warning",
+      "content": "请所有入驻商家严格遵守平台交易规范，禁止虚假宣传、哄抬价格等行为。一经发现，平台有权采取下架商品、冻结账户等措施。",
+      "level": "normal",
+      "createdAt": "2026-12-14T08:58:51.761Z",
+      "pinned": false
+    }
+  ],
+  "categories": [
+    {
+      "_id": "1",
+      "name": "柑橘类",
+      "description": "柑橘类水果",
+      "createdAt": "2026-12-16T08:58:51.761Z"
+    },
+    {
+      "_id": "2",
+      "name": "奇异果",
+      "description": "猕猴桃等",
+      "createdAt": "2026-12-16T08:58:51.761Z"
+    },
+    {
+      "_id": "3",
+      "name": "樱桃",
+      "description": "樱桃类水果",
+      "createdAt": "2026-12-16T08:58:51.761Z"
+    },
+    {
+      "_id": "4",
+      "name": "李子",
+      "description": "李子类水果",
+      "createdAt": "2026-12-16T08:58:51.761Z"
+    }
+  ],
+  "fruits": [
+    {
+      "_id": "1",
+      "name": "蒲江丑柑",
+      "category": "柑橘类",
+      "price": 8.5,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "严选",
+      "description": "皮薄汁多，酸甜可口，果肉细腻，是蒲江的特色水果",
+      "stock": 990,
+      "sold": 248,
+      "rating": 4.9,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🍊",
+      "bgColor": "linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%)",
+      "image": "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "2",
+      "name": "蒲江猕猴桃",
+      "category": "奇异果",
+      "price": 12,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "严选",
+      "description": "果肉翠绿，香甜多汁，营养价值极高",
+      "stock": 880,
+      "sold": 456,
+      "rating": 4.8,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🥝",
+      "bgColor": "linear-gradient(135deg, #C5E1A5 0%, #81C784 100%)",
+      "image": "https://images.unsplash.com/photo-1585059895524-72359e06133a?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "3",
+      "name": "蒲江樱桃",
+      "category": "樱桃",
+      "price": 25,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "优选",
+      "description": "鲜红透亮，甜酸适中，新鲜采摘",
+      "stock": 200,
+      "sold": 156,
+      "rating": 4.7,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🍒",
+      "bgColor": "linear-gradient(135deg, #F8BBD9 0%, #F48FB1 100%)",
+      "image": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "4",
+      "name": "青见柑橘",
+      "category": "柑橘类",
+      "price": 6.8,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "优选",
+      "description": "果肉饱满，入口即化，香甜可口",
+      "stock": 500,
+      "sold": 120,
+      "rating": 4.6,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🍊",
+      "bgColor": "linear-gradient(135deg, #FFE0B2 0%, #FFB74D 100%)",
+      "image": "https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "5",
+      "name": "春见耙耙柑",
+      "category": "柑橘类",
+      "price": 9.8,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "严选",
+      "description": "果皮薄而软，汁水充盈，甜度高",
+      "stock": 650,
+      "sold": 380,
+      "rating": 4.8,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🍊",
+      "bgColor": "linear-gradient(135deg, #FFE0B2 0%, #FFA726 100%)",
+      "image": "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "6",
+      "name": "不知火柑橘",
+      "category": "柑橘类",
+      "price": 11.5,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "严选",
+      "description": "丑而甜，肉质脆嫩化渣，风味浓郁",
+      "stock": 420,
+      "sold": 285,
+      "rating": 4.9,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🍊",
+      "bgColor": "linear-gradient(135deg, #FFCC80 0%, #FF8A65 100%)",
+      "image": "https://images.unsplash.com/photo-1597633465703-070e26de5f0f?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "7",
+      "name": "爱媛果冻橙",
+      "category": "柑橘类",
+      "price": 15,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "严选",
+      "description": "入口即化，像果冻一样的口感",
+      "stock": 300,
+      "sold": 200,
+      "rating": 4.9,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🍊",
+      "bgColor": "linear-gradient(135deg, #FFE0B2 0%, #FF7043 100%)",
+      "image": "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop"
+    },
+    {
+      "_id": "8",
+      "name": "蒲江李子",
+      "category": "李子",
+      "price": 7.5,
+      "unit": "元/斤",
+      "origin": "四川蒲江",
+      "quality": "普通",
+      "description": "清脆爽口，酸甜适中",
+      "stock": 350,
+      "sold": 80,
+      "rating": 4.5,
+      "seller": "2",
+      "status": "approved",
+      "emoji": "🟣",
+      "bgColor": "linear-gradient(135deg, #D1C4E9 0%, #9575CD 100%)",
+      "image": "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400&h=300&fit=crop"
+    }
+  ],
+  "orders": [
+    {
+      "_id": "1001",
+      "orderNo": "OG2500001AB12",
+      "buyer": "3",
+      "seller": "2",
+      "items": [
+        {
+          "fruit": "1",
+          "name": "蒲江丑柑",
+          "price": 8.5,
+          "quantity": 3,
+          "total": 25.5
+        }
+      ],
+      "totalAmount": 25.5,
+      "status": "paid",
+      "shippingAddress": "测试买家 | 13800138000 | 四川省成都市锦江区东大街1号",
+      "createdAt": "2026-06-10T03:30:00.000Z"
+    },
+    {
+      "_id": "1002",
+      "orderNo": "OG2500002CD34",
+      "buyer": "3",
+      "seller": "2",
+      "items": [
+        {
+          "fruit": "2",
+          "name": "蒲江猕猴桃",
+          "price": 12,
+          "quantity": 2,
+          "total": 24
+        }
+      ],
+      "totalAmount": 24,
+      "status": "shipped",
+      "shippingAddress": "测试买家 | 13800138000 | 四川省成都市锦江区东大街1号",
+      "createdAt": "2026-06-12T10:20:00.000Z"
+    },
+    {
+      "_id": "1003",
+      "orderNo": "OG2500003EF56",
+      "buyer": "3",
+      "seller": "2",
+      "items": [
+        {
+          "fruit": "5",
+          "name": "春见耙耙柑",
+          "price": 9.8,
+          "quantity": 5,
+          "total": 49
+        }
+      ],
+      "totalAmount": 49,
+      "status": "delivered",
+      "shippingAddress": "测试买家 | 13800138000 | 四川省成都市锦江区东大街1号",
+      "createdAt": "2026-06-13T15:00:00.000Z"
+    }
+  ],
+  "marketData": [
+    {
+      "date": "2026-06-01",
+      "柑橘类": 8.2,
+      "奇异果": 11.5,
+      "樱桃": 24,
+      "李子": 7
+    },
+    {
+      "date": "2026-06-02",
+      "柑橘类": 8.3,
+      "奇异果": 11.8,
+      "樱桃": 24.5,
+      "李子": 7.1
+    },
+    {
+      "date": "2026-06-03",
+      "柑橘类": 8.5,
+      "奇异果": 12,
+      "樱桃": 25,
+      "李子": 7.3
+    },
+    {
+      "date": "2026-06-04",
+      "柑橘类": 8.4,
+      "奇异果": 11.9,
+      "樱桃": 25.2,
+      "李子": 7.4
+    },
+    {
+      "date": "2026-06-05",
+      "柑橘类": 8.5,
+      "奇异果": 12,
+      "樱桃": 25,
+      "李子": 7.5
+    },
+    {
+      "date": "2026-06-06",
+      "柑橘类": 8.6,
+      "奇异果": 12.1,
+      "樱桃": 25.3,
+      "李子": 7.5
+    },
+    {
+      "date": "2026-06-07",
+      "柑橘类": 8.5,
+      "奇异果": 12,
+      "樱桃": 25,
+      "李子": 7.5
+    }
+  ],
+  "auctions": [
+    {
+      "_id": "A001",
+      "name": "特级蒲江丑柑（1000斤起拍）",
+      "description": "精选特级蒲江丑柑，皮薄汁多，酸甜可口，产自蒲江核心产区。1000斤起拍，整车发货。",
+      "image": "https://images.unsplash.com/photo-1547514701-42782101795e?w=600&h=400&fit=crop",
+      "category": "柑橘类",
+      "seller": "2",
+      "startPrice": 6,
+      "currentPrice": 7.2,
+      "bidIncrement": 0.2,
+      "totalQuantity": 1000,
+      "unit": "元/斤",
+      "endTime": "2026-12-18T08:58:51.761Z",
+      "status": "active",
+      "bids": [
+        {
+          "_id": "b1",
+          "bidder": "3",
+          "bidderName": "采购商张总",
+          "amount": 6,
+          "time": "2026-12-16T07:58:51.761Z"
+        },
+        {
+          "_id": "b2",
+          "bidder": "3",
+          "bidderName": "采购商李总",
+          "amount": 6.5,
+          "time": "2026-12-16T08:28:51.761Z"
+        },
+        {
+          "_id": "b3",
+          "bidder": "3",
+          "bidderName": "采购商王总",
+          "amount": 7.2,
+          "time": "2026-12-16T08:48:51.761Z"
+        }
+      ],
+      "bidCount": 3,
+      "winner": null,
+      "createdAt": "2026-12-15T08:58:51.761Z"
+    },
+    {
+      "_id": "A002",
+      "name": "有机猕猴桃（500斤）",
+      "description": "有机种植蒲江猕猴桃，无农药残留，果肉翠绿，香甜多汁。500斤起拍，顺丰冷链配送。",
+      "image": "https://images.unsplash.com/photo-1585059895524-72359e06133a?w=600&h=400&fit=crop",
+      "category": "奇异果",
+      "seller": "2",
+      "startPrice": 10,
+      "currentPrice": 11.5,
+      "bidIncrement": 0.5,
+      "totalQuantity": 500,
+      "unit": "元/斤",
+      "endTime": "2026-12-17T08:58:51.761Z",
+      "status": "active",
+      "bids": [
+        {
+          "_id": "b1",
+          "bidder": "3",
+          "bidderName": "生鲜超市",
+          "amount": 10,
+          "time": "2026-12-16T06:58:51.761Z"
+        },
+        {
+          "_id": "b2",
+          "bidder": "3",
+          "bidderName": "水果连锁店",
+          "amount": 11.5,
+          "time": "2026-12-16T07:58:51.761Z"
+        }
+      ],
+      "bidCount": 2,
+      "winner": null,
+      "createdAt": "2026-12-14T08:58:51.761Z"
+    },
+    {
+      "_id": "A003",
+      "name": "极品樱桃（200斤）",
+      "description": "刚采摘的新鲜蒲江樱桃，果大饱满，甜度极高，限量200斤。",
+      "image": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=600&h=400&fit=crop",
+      "category": "樱桃",
+      "seller": "2",
+      "startPrice": 20,
+      "currentPrice": 23,
+      "bidIncrement": 1,
+      "totalQuantity": 200,
+      "unit": "元/斤",
+      "endTime": "2026-12-16T14:58:51.761Z",
+      "status": "active",
+      "bids": [
+        {
+          "_id": "b1",
+          "bidder": "3",
+          "bidderName": "高端水果店",
+          "amount": 20,
+          "time": "2026-12-16T05:58:51.761Z"
+        },
+        {
+          "_id": "b2",
+          "bidder": "3",
+          "bidderName": "星级酒店采购",
+          "amount": 23,
+          "time": "2026-12-16T07:28:51.761Z"
+        }
+      ],
+      "bidCount": 2,
+      "winner": null,
+      "createdAt": "2026-12-15T20:58:51.761Z"
+    },
+    {
+      "_id": "A004",
+      "name": "春见耙耙柑（2000斤）",
+      "description": "已结束竞价的示例商品，最终成交价8.5元/斤。",
+      "image": "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=600&h=400&fit=crop",
+      "category": "柑橘类",
+      "seller": "2",
+      "startPrice": 5,
+      "currentPrice": 8.5,
+      "bidIncrement": 0.3,
+      "totalQuantity": 2000,
+      "unit": "元/斤",
+      "endTime": "2026-12-15T08:58:51.761Z",
+      "status": "ended",
+      "bids": [
+        {
+          "_id": "b1",
+          "bidder": "3",
+          "bidderName": "采购商A",
+          "amount": 5,
+          "time": "2026-12-13T08:58:51.761Z"
+        },
+        {
+          "_id": "b2",
+          "bidder": "3",
+          "bidderName": "采购商B",
+          "amount": 6,
+          "time": "2026-12-13T20:58:51.761Z"
+        },
+        {
+          "_id": "b3",
+          "bidder": "3",
+          "bidderName": "采购商C",
+          "amount": 7.5,
+          "time": "2026-12-14T08:58:51.761Z"
+        },
+        {
+          "_id": "b4",
+          "bidder": "3",
+          "bidderName": "采购商A",
+          "amount": 8.5,
+          "time": "2026-12-14T20:58:51.761Z"
+        }
+      ],
+      "bidCount": 4,
+      "winner": "3",
+      "winnerName": "采购商A",
+      "createdAt": "2026-12-11T08:58:51.761Z"
+    }
+  ]
+}

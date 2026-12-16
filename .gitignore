@@ -2,3 +2,9 @@ node_modules/
 .env
 *.log
 .DS_Store
+
+# SQLite 运行时数据（首次启动自动建库）
+backend/data/
+*.db
+*.db-wal
+*.db-shm

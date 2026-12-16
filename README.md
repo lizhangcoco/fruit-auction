@@ -1,104 +1,71 @@
-# 🍊 成都万果数字交易平台 - 在线演示版
+# 成都万果数字交易平台（演示版）
 
-> 一套完整的水果交易+竞价系统，可直接部署到 Render 等免费平台
+## 用途
 
----
+农产品交易与竞价演示项目：后端提供用户、商品、分类、订单、公告、竞价、行情与统计 API，前端 `dist` 为 Vue3 构建产物，展示集市、竞价、订单与管理页面。
 
-## ✨ 功能特性
-
-- 🛒 **万果集市** - 商品浏览、下单购买
-- 🔨 **竞价中心** - 发布竞价、实时出价、倒计时、最高价者得
-- 📦 **订单管理** - 下单、状态流转、删除
-- 👤 **多角色系统** - 买家、卖家、管理员
-- 🖼️ **真实图片** - Unsplash 高清水果图片
-
----
-
-## 🚀 一键部署到 Render
-
-### 步骤 1：Fork 或 Clone 本仓库到你的 GitHub
-
-### 步骤 2：登录 Render
-1. 打开 https://render.com/
-2. 点击 "Get Started" 用 GitHub 账号登录
-
-### 步骤 3：创建 Web Service
-1. 点击 "New +" → "Web Service"
-2. 选择这个仓库
-3. 填写配置：
-
-| 配置项 | 值 |
-|---|---|
-| Name | `fruit-auction` (随便填) |
-| Region | Singapore |
-| Runtime | Node |
-| Build Command | `cd backend && npm install` |
-| Start Command | `cd backend && node server.js` |
-
-4. 点击 "Create Web Service"
-
-### 步骤 4：等待部署完成
-约 2-5 分钟后，你会得到一个网址如：
-```
-https://fruit-auction.onrender.com
-```
-
-打开这个网址即可测试！
-
----
-
-## 👤 测试账号
-
-| 角色 | 用户名 | 密码 | 功能 |
-|---|---|---|---|
-| 👑 管理员 | `admin` | `admin123` | 后台管理、删除公告/分类 |
-| 🏪 卖家 | `seller` | `seller123` | 发布商品、发布竞价、删除商品 |
-| 🛒 买家 | `buyer` | `buyer123` | 浏览下单、参与竞价、删除订单 |
-
----
-
-## 📁 项目结构
+## 目录结构
 
 ```
-fruit-auction-github/
-├── backend/           # 后端服务 (Node.js + Express)
-│   ├── server.js      # 主程序 (含所有API)
-│   └── package.json   # 依赖清单
-├── dist/              # 前端页面 (Vue3构建产物)
-│   ├── index.html
-│   └── assets/
-└── README.md          # 本文件
+fruit-auction/
+├── backend/
+│   ├── server.js          # 启动入口
+│   ├── app.js             # Express 应用装配（静态资源 + 路由）
+│   ├── config.js          # 端口、JWT 密钥、SQLite 路径
+│   ├── db/                # SQLite 建表、首次启动种子数据
+│   ├── models/            # 各领域数据访问与序列化
+│   ├── routes/            # users / fruits / categories / orders / stats / market / announcements / auctions
+│   ├── middleware/        # JWT 认证
+│   ├── utils/             # scrypt 密码哈希
+│   ├── scripts/smoke.js   # 端到端 smoke 检查
+│   └── data/              # 运行时 SQLite（git 忽略）
+├── dist/                  # Vue3 构建产物（只读，不手工修改）
+└── README.md
 ```
 
----
+## 启动方式
 
-## 🔧 本地运行
+要求 Node.js 18+（`better-sqlite3` 提供预编译包）。
 
 ```bash
-# 1. Clone 仓库
-git clone https://github.com/你的用户名/fruit-auction.git
-cd fruit-auction
-
-# 2. 安装依赖
-cd backend && npm install
-
-# 3. 启动服务
-node server.js
-
-# 4. 打开浏览器
-http://localhost:3000
+cd backend
+npm install
+node server.js          # 默认 http://localhost:3000
+npm run smoke           # 启动隔离实例并跑 smoke
 ```
 
----
+环境变量：
 
-## ⚠️ 注意事项
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `PORT` | `3000` | HTTP 端口 |
+| `DB_PATH` | `backend/data/fruit-auction.db` | SQLite 文件路径 |
+| `JWT_SECRET` | 仓库内本地演示默认值 | 生产环境必须覆盖 |
 
-- 这是**演示版**，数据存储在内存中，重启后数据重置
-- 商品图片来自 Unsplash CDN，需联网加载
-- Render 免费版有冷启动（首次访问约等30秒）
+演示账号：`admin/admin123`、`seller/seller123`、`buyer/buyer123`。
 
----
+## 数据维护
 
-## 📜 License
+- 首次启动自动建库，并写入原内存版演示数据（用户、8 个商品、3 个订单、4 个竞价、3 条公告、4 个分类、7 天行情）。
+- 用户密码使用 scrypt 加盐哈希存储；`admin` / `buyer` 原密码保持可用。
+- 数据文件默认在 `backend/data/fruit-auction.db`，已被 `.gitignore` 忽略。
+- 重置演示数据：停止服务后删除 `backend/data/fruit-auction.db*`，再次启动会自动重建并重新播种。
+- 备份/迁移：停止服务后复制 SQLite 文件；不要与其它进程同时写同一文件。
 
-MIT License - 可自由使用、修改、部署
+## 发布 / 回滚
+
+- 部署平台（如 Render）配置：
+  - Build Command：`cd backend && npm install`
+  - Start Command：`cd backend && node server.js`
+- 生产环境必须设置 `JWT_SECRET`；如需持久化数据，需挂载持久磁盘并把 `DB_PATH` 指向该磁盘。
+- 发布前执行 `cd backend && npm run smoke`，并确认 `dist` 未被改动。
+- 回滚：回退到上一个提交并重新部署；若数据库结构有变更，先备份 SQLite 文件。
+
+## 已知限制
+
+- **Vue 源码不在仓库**：`dist/` 仅为构建产物，无法重新构建；不要手工修改压缩文件。前端改动必须回到 Vue 源码仓库完成后再替换 `dist/`。
+- 当前 `dist` 构建内嵌了演示数据与前端逻辑，未调用后端 `/api`；后端 API 与前端页面目前是两套可独立运行的部分。
+- 默认 JWT 密钥仅用于本地演示，生产环境必须通过环境变量覆盖。
+- SQLite 适用于单实例演示；多实例部署需要改用共享数据库。
+- `better-sqlite3` 为原生模块，首次安装需要预编译二进制或本机编译工具链。
+- 商品图片来自 Unsplash CDN，离线环境可能无法显示。
